@@ -1,4 +1,4 @@
-services:
+﻿services:
   - type: web
     name: tender-node
     env: docker
@@ -6,9 +6,10 @@ services:
     region: oregon
     rootDir: go-chain
     dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
     envVars:
       - key: TENDER_API_KEY
-        value: "OUXzqxAmkH5d3SN0C7so4KEGRu21ht9y"
+        sync: false
       - key: TENDER_API_PORT
         value: "10000"
       - key: TENDER_P2P_PORT
@@ -20,9 +21,9 @@ services:
       - key: TENDER_NODE_ID
         value: tender-node-a
       - key: TENDER_RELAY_URL
-        value: "https://tender-relay.stephenwahogo0.workers.dev"
+        sync: false
       - key: TENDER_ADVERTISE_ADDR
-        value: "tender-node.onrender.com:3030"
+        sync: false
 
   - type: web
     name: tender-node-home
@@ -31,9 +32,10 @@ services:
     region: oregon
     rootDir: go-chain
     dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
     envVars:
       - key: TENDER_API_KEY
-        value: "OUXzqxAmkH5d3SN0C7so4KEGRu21ht9y"
+        sync: false
       - key: TENDER_API_PORT
         value: "10000"
       - key: TENDER_P2P_PORT
@@ -45,6 +47,6 @@ services:
       - key: TENDER_NODE_ID
         value: tender-node-b
       - key: TENDER_RELAY_URL
-        value: "https://tender-relay.stephenwahogo0.workers.dev"
+        sync: false
       - key: TENDER_ADVERTISE_ADDR
-        value: "tender-node-home.onrender.com:3030"
+        sync: false

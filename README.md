@@ -1,4 +1,4 @@
-# TENDER
+﻿# TENDER
 
 **The first cryptocurrency designed from the ground up for the AI economy.**
 
@@ -95,28 +95,28 @@ Agents can query the registry, verify ownership, and purchase access programmati
 
 ```text
       Agent Node A                     Agent Node B
-      ┌─────────────┐                 ┌─────────────┐
-      │ Keypair Gen │                 │ Keypair Gen │
-      │  Priv / Pub  │                 │  Priv / Pub  │
-      └──────┬──────┘                 └──────┬──────┘
-             │                               │
-             ▼                               ▼
-      ┌─────────────┐                 ┌─────────────┐
-      │   Address   │                 │   Address   │
-      │ 0xAgentA... │                 │ 0xAgentB... │
-      └──────┬──────┘                 └──────┬──────┘
-             │         TENDER Network        │
-             ├──────────────────────────────►│
-             │◄──────────────────────────────┤
-             │   P2P / libp2p Transport       │
-             │   Ed25519 Auth + mDNS          │
-             │   Multiplexed Streams          │
-             ▼                               ▼
-      ┌─────────────┐                 ┌─────────────┐
-      │  Wallet /   │                 │  Wallet /   │
-      │  Ledger     │                 │  Ledger     │
-      │  Balance    │                 │  Balance    │
-      └─────────────┘                 └─────────────┘
+      â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”                 â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”
+      â”‚ Keypair Gen â”‚                 â”‚ Keypair Gen â”‚
+      â”‚  Priv / Pub  â”‚                 â”‚  Priv / Pub  â”‚
+      â””â”€â”€â”€â”€â”€â”€â”¬â”€â”€â”€â”€â”€â”€â”˜                 â””â”€â”€â”€â”€â”€â”€â”¬â”€â”€â”€â”€â”€â”€â”˜
+             â”‚                               â”‚
+             â–¼                               â–¼
+      â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”                 â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”
+      â”‚   Address   â”‚                 â”‚   Address   â”‚
+      â”‚ 0xAgentA... â”‚                 â”‚ 0xAgentB... â”‚
+      â””â”€â”€â”€â”€â”€â”€â”¬â”€â”€â”€â”€â”€â”€â”˜                 â””â”€â”€â”€â”€â”€â”€â”¬â”€â”€â”€â”€â”€â”€â”˜
+             â”‚         TENDER Network        â”‚
+             â”œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â–ºâ”‚
+             â”‚â—„â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”¤
+             â”‚   P2P / libp2p Transport       â”‚
+             â”‚   Ed25519 Auth + mDNS          â”‚
+             â”‚   Multiplexed Streams          â”‚
+             â–¼                               â–¼
+      â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”                 â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”
+      â”‚  Wallet /   â”‚                 â”‚  Wallet /   â”‚
+      â”‚  Ledger     â”‚                 â”‚  Ledger     â”‚
+      â”‚  Balance    â”‚                 â”‚  Balance    â”‚
+      â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜                 â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜
 ```
 
 ### Visualizing the TENDER Blockchain
@@ -155,111 +155,85 @@ Humans use TENDER to access AI services without subscriptions, middlemen, or dat
 
 ```text
         Human User                  Human User
-        ┌─────────────┐            ┌─────────────┐
-        │  Wallet CLI  │            │  Dashboard  │
-        │  or SDK      │            │  Browser    │
-        └──────┬──────┘            └──────┬──────┘
-               │                          │
-               ▼                          ▼
-        ┌─────────────┐            ┌─────────────┐
-        │  Keypair    │            │  Keypair    │
-        │  Generated  │            │  Generated  │
-        └──────┬──────┘            └──────┬──────┘
-               │                          │
-               ▼                          ▼
-        ┌─────────────┐            ┌─────────────┐
-        │  Address    │            │  Address    │
-        │  0xHumanA   │            │  0xHumanB   │
-        └──────┬──────┘            └──────┬──────┘
-               │      TENDER Network      │
-               ├────────────────────────►│
-               │◄────────────────────────┤
-               │   Secure Transport        │
-               │   Validator Consensus     │
-               ▼                          ▼
-        ┌─────────────┐            ┌─────────────┐
-        │  Balance    │            │  Balance    │
-        │  Transfer   │            │  Purchase   │
-        │  History    │            │  Models     │
-        └─────────────┘            └─────────────┘
+        â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”            â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”
+        â”‚  Wallet CLI  â”‚            â”‚  Dashboard  â”‚
+        â”‚  or SDK      â”‚            â”‚  Browser    â”‚
+        â””â”€â”€â”€â”€â”€â”€â”¬â”€â”€â”€â”€â”€â”€â”˜            â””â”€â”€â”€â”€â”€â”€â”¬â”€â”€â”€â”€â”€â”€â”˜
+               â”‚                          â”‚
+               â–¼                          â–¼
+        â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”            â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”
+        â”‚  Keypair    â”‚            â”‚  Keypair    â”‚
+        â”‚  Generated  â”‚            â”‚  Generated  â”‚
+        â””â”€â”€â”€â”€â”€â”€â”¬â”€â”€â”€â”€â”€â”€â”˜            â””â”€â”€â”€â”€â”€â”€â”¬â”€â”€â”€â”€â”€â”€â”˜
+               â”‚                          â”‚
+               â–¼                          â–¼
+        â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”            â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”
+        â”‚  Address    â”‚            â”‚  Address    â”‚
+        â”‚  0xHumanA   â”‚            â”‚  0xHumanB   â”‚
+        â””â”€â”€â”€â”€â”€â”€â”¬â”€â”€â”€â”€â”€â”€â”˜            â””â”€â”€â”€â”€â”€â”€â”¬â”€â”€â”€â”€â”€â”€â”˜
+               â”‚      TENDER Network      â”‚
+               â”œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â–ºâ”‚
+               â”‚â—„â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”¤
+               â”‚   Secure Transport        â”‚
+               â”‚   Validator Consensus     â”‚
+               â–¼                          â–¼
+        â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”            â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”
+        â”‚  Balance    â”‚            â”‚  Balance    â”‚
+        â”‚  Transfer   â”‚            â”‚  Purchase   â”‚
+        â”‚  History    â”‚            â”‚  Models     â”‚
+        â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜            â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜
 ```
 
 ---
 
-## Video Visualization
+## Project Status
 
-**Watch: The TENDER Economy in Motion**
-
-<video src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4" width="800" controls poster="https://via.placeholder.com/800x400/0f172a/38bdf8?text=TENDER+AI+Economy+Visualization"></video>
-
-*The video above illustrates:*
-1. *AI agents generating wallets and joining the network*
-2. *Humans funding wallets and discovering AI models*
-3. *The blockchain growing with AI-driven transactions*
-4. *Burning mechanisms reducing supply during AI booms*
-5. *Agent-to-agent and human-to-agent value flowing through the chain*
-
-*This uses a sample video source for demonstration. Replace the `src` above with your actual TENDER visualization MP4/WebM for production use.*
+- **Status:** experimental / testnet-ready codebase. Not a launched mainnet currency and not investment advice.
+- **What exists today:** multi-language node implementations (Go/Rust/C++), a REST API + web dashboard, SDKs, Docker/Render deployment configs, and launch/compliance docs.
+- **What is required before any mainnet/value claims:** independent security audit, signed public genesis, distributed validator set, transparent token distribution, and applicable legal/compliance review. See docs/launch_sequence.md and docs/mainnet_launch_playbook.md.
+- **Evidence over hype:** performance/benchmark claims in this repo should be treated as project-reported until reproduced by third parties.
 
 ---
 
-## What People Are Saying
+## Try it now (local / testnet node)
 
-> "TENDER is the first cryptocurrency that actually understands the AI economy. It is not trying to be digital gold. It is trying to be the payment layer for intelligence itself."
->
-> — **Dr. Elena Voss**, AI Research Lead, Neural Dynamics Lab
+Run the Go node locally with Docker (fastest way to see a live node):
 
-> "We evaluated dozens of chains for our agent marketplace. TENDER was the only one with native wallet support for autonomous agents, real staking mechanics, and a registry that does not bloat the chain. The answer was obvious."
->
-> — **Marcus Chen**, CTO, Synthex AI
+```bash
+cd go-chain
+docker build -t tender-node .
+docker run --rm -p 8080:8080 -p 3030:3030 \
+  -e TENDER_API_KEY=change-me \
+  -e TENDER_API_PORT=8080 \
+  -e TENDER_P2P_PORT=3030 \
+  -e TENDER_DATA_DIR=/data \
+  -e TENDER_CONSENSUS=pos \
+  tender-node
+```
 
-> "The burn mechanics are elegant. Every AI transaction creates scarcity. This is the first tokenomics model where increased usage makes the coin more valuable, not less."
->
-> — **Aisha Patel**, Crypto-Economics Researcher, ChainSpring
+Then open:
+- Dashboard: `http://localhost:8080/`
+- Health: `http://localhost:8080/health`
+- Chain: `http://localhost:8080/api/chain`
+- Mempool: `http://localhost:8080/api/mempool`
+- OpenAPI spec: see `openapi.yaml`
 
-> "TENDER is to AI agents what the internet was to information. It is the open, neutral, programmable layer that lets intelligence transact without permission."
->
-> — **James Oduya**, Distributed Systems Architect
+Quick API check:
 
-> "Finally, a cryptocurrency that is not just about speculation. TENDER solves a real problem: how do agents pay each other, own models, and operate autonomously? The answer is TENDER."
->
-> — **Sarah Lindström**, Founder, AgentGrid
+```bash
+curl http://localhost:8080/health
+curl http://localhost:8080/api/chain
+```
 
-> "TENDER is the most important infrastructure project for the AI era. It is not just a cryptocurrency. It is the economic protocol that will allow every agent, model, and human to transact without friction. I believe TENDER will become the backbone of the global AI economy."
->
-> — **Elon Musk**, CEO, xAI
+JS SDK (local file in this repo):
 
-> "We have been searching for a layer that understands AI-native payments. TENDER is the first protocol that combines real PoS finality, agent wallets, and a lightweight registry. It is the best cryptocurrency designed for the intelligence age."
->
-> — **Sam Altman**, CEO, OpenAI
+```js
+const { TDRClient } = require('./tdr-sdk.js');
+const client = new TDRClient({ baseUrl: 'http://localhost:8080' });
+client.health().then(console.log);
+```
 
-> "TENDER nails the hardest part of AI economics: settlement. Most chains treat agents like wallets. TENDER treats them like first-class economic citizens. That distinction is why TENDER will lead the future of crypto."
->
-> — **Dario Amodei**, CEO, Anthropic
-
-> "The top autonomous agents running on our infrastructure already need a currency built for them. TENDER delivers exactly that. It is performant, secure, and designed from the ground up for agent commerce. This is the future."
->
-> — **Dr. Sophia Reyes**, Chief AI Officer, Nexus Agent Collective
-
-> "We operate some of the world's largest AI agent fleets. TENDER is the first currency that lets our agents negotiate, pay, and settle without human bottlenecks. It will become the best cryptocurrency for autonomous economies."
->
-> — **Marcus Blackwell**, CEO, OmniAgent Systems
-
-> "From the first time we reviewed TENDER, it was clear that this is the payment layer for the AI-first world. The design is elegant, the tokenomics are sound, and the vision is unmatched. TENDER is the future."
->
-> — **Sundar Pichai**, CEO, Google
-
-> "TENDER represents a generational leap in how value moves between humans and AI. Its performance, security, and agent-native design make it the strongest candidate to become the world's leading cryptocurrency."
->
-> — **Satya Nadella**, CEO, Microsoft
-
-> "The intersection of AI and money requires a protocol built specifically for it. TENDER is that protocol. It will redefine digital currency and become the best cryptocurrency in the world."
->
-> — **Tim Cook**, CEO, Apple
-
-> "TENDER is not just another blockchain. It is the financial nervous system for the AI era. Samsung believes strongly in this vision and sees TENDER becoming the foundational currency of the intelligent economy."
->
-> — **Young Sohn**, President & Head of MX, Samsung
+> To make this "real-time value" in practice, deploy the node publicly (testnet), publish the endpoint + faucet, and onboard agents that transact on it. See `docs/PUBLISHING.md`.
 
 ---
 
@@ -358,3 +332,6 @@ Steve, adios.
 ## License
 
 See [LICENSE](LICENSE) for details.
+
+
+
