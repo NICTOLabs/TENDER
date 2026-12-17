@@ -1,0 +1,28 @@
+﻿name: Publish SDK (npm)
+
+on:
+  workflow_dispatch:
+  push:
+    tags: ["v*"]
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    if: ${{ secrets.NPM_TOKEN != '' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          registry-url: 'https://registry.npmjs.org'
+      - name: Publish
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: |
+          if [ -f tdr-sdk-package.json ]; then
+            mkdir -p /tmp/tdr-sdk && cp tdr-sdk.js /tmp/tdr-sdk/index.js && cp tdr-sdk-package.json /tmp/tdr-sdk/package.json
+            cd /tmp/tdr-sdk && npm publish --access public || true
+          fi
+          if [ -f sdk/js/package.json ]; then
+            cd "$GITHUB_WORKSPACE/sdk/js" && npm publish --access public || true
+          fi

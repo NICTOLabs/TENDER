@@ -1,0 +1,5 @@
+﻿{
+  "apiBaseUrl": "https://tender-node.onrender.com",
+  "network": "testnet",
+  "notes": "Live Render testnet endpoint. Update if the deployment URL changes."
+}

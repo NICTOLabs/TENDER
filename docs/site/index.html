@@ -1,0 +1,41 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>TENDER - AI-native testnet</title>
+  <style>
+    body{font-family:system-ui,Segoe UI,Arial,sans-serif;max-width:920px;margin:40px auto;padding:0 16px;line-height:1.5;color:#111}
+    header{margin-bottom:24px} .tag{display:inline-block;background:#eef;border:1px solid #ccd;padding:2px 8px;border-radius:999px;font-size:12px}
+    code,pre{background:#f6f8fa;border-radius:6px} pre{padding:12px;overflow:auto}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:16px 0}
+    .card{border:1px solid #ddd;border-radius:10px;padding:14px} a{color:#0b5fff}
+    .warn{background:#fff8e6;border:1px solid #f0d98a;padding:10px;border-radius:8px}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="tag">Experimental testnet</div>
+    <h1>TENDER</h1>
+    <p>An AI-native blockchain/settlement layer prototype (agent wallets, model registry, agent-to-agent payments). <strong>No mainnet, no guaranteed value.</strong></p>
+  </header>
+  <div class="warn"><strong>Status:</strong> public testnet-ready code. Before any mainnet/value claims: independent audit, signed genesis, distributed validators, transparent distribution, and legal/compliance review.</div>
+  <div class="grid">
+    <div class="card"><h3>Try it</h3><p><a href="https://github.com/NICTOLabs/TENDER/blob/main/docs/QUICKSTART.md">Quickstart</a><br><a href="https://github.com/NICTOLabs/TENDER/blob/main/openapi.yaml">OpenAPI</a></p></div>
+    <div class="card"><h3>Run a node</h3><p><code>cd go-chain && docker compose up --build</code></p></div>
+    <div class="card"><h3>Public endpoint</h3><p id="ep">TBD (deploy with Render/Fly/VPS).<br><small>Update <code>docs/site/config.json</code> after deploy.</small></p></div>
+    <div class="card"><h3>Source</h3><p><a href="https://github.com/NICTOLabs/TENDER">GitHub repo</a><br><a href="https://github.com/NICTOLabs/TENDER/blob/main/docs/PUBLISHING.md">Publishing guide</a></p></div>
+  </div>
+  <h2>Live node check</h2>
+  <p>Set the public endpoint in <code>docs/site/config.json</code> to show real-time status.</p>
+  <pre id="status">No public endpoint configured.</pre>
+  <script>
+    fetch('config.json').then(r=>r.json()).then(cfg=>{
+      if(!cfg.apiBaseUrl) return;
+      document.getElementById('ep').innerHTML = '<a href="'+cfg.apiBaseUrl+'">'+cfg.apiBaseUrl+'</a>';
+      return fetch(cfg.apiBaseUrl.replace(/\/$/,'') + '/health').then(r=>r.json()).then(h=>{
+        document.getElementById('status').textContent = JSON.stringify({endpoint:cfg.apiBaseUrl,health:h,checkedAt:new Date().toISOString()}, null, 2);
+      });
+    }).catch(e=>{ document.getElementById('status').textContent = 'Status check failed: '+e.message; });
+  </script>
+</body>
+</html>

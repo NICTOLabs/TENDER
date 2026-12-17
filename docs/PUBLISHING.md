@@ -59,6 +59,9 @@ Follow the repo's own gates:
 - Back up validator keys and data dir.
 ## Phase B — Deploy a public testnet (make it real-time)
 
+**Live now (Render):** https://tender-node.onrender.com (health: /health, chain: /api/chain).
+
+
 You need a publicly reachable node + a URL you can share. Pick one:
 
 ### Option 1: Render (already configured)
@@ -106,3 +109,4 @@ Put HTTPS in front (Caddy/Nginx) before sharing publicly.
 - Keep the faucet rate-limited/auth-gated for public testnet; monitor with the included Prometheus/Grafana configs.
 - Run 2-3 demo agents that register/purchase/transfer on a schedule so the chain shows live activity.
 - Cut a GitHub Release/tag and announce the endpoint (X/Discord/Telegram/dev forums).
+

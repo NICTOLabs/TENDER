@@ -1,0 +1,17 @@
+﻿name: Demo agent (scheduled testnet activity)
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "*/30 * * * *" # every 30 minutes
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    if: ${{ vars.TENDER_BASE_URL != '' }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run demo agent
+        env:
+          BASE_URL: ${{ vars.TENDER_BASE_URL }}
+        run: bash scripts/demo-agent.sh
