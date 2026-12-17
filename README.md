@@ -233,7 +233,9 @@ const client = new TDRClient({ baseUrl: 'http://localhost:8080' });
 client.health().then(console.log);
 ```
 
-> To make this "real-time value" in practice, deploy the node publicly (testnet), publish the endpoint + faucet, and onboard agents that transact on it. See `docs/PUBLISHING.md`.
+> To make this real-time in practice, deploy the node publicly (testnet), publish the endpoint + faucet, and onboard agents that transact on it. See `docs/QUICKSTART.md` and `docs/PUBLISHING.md`.
+
+**Public testnet endpoint:** _TBD - deploy with `render.yaml` or `go-chain/fly.toml`, then paste the URL here._
 
 ---
 
@@ -332,6 +334,7 @@ Steve, adios.
 ## License
 
 See [LICENSE](LICENSE) for details.
+
 
 
 

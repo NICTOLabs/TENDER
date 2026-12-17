@@ -1,0 +1,43 @@
+﻿# Fly.io config for TENDER Go node (deploy from go-chain/)
+# Usage:
+#   cd go-chain
+#   fly launch --no-deploy --copy-config --name tender-testnet
+#   fly secrets set TENDER_API_KEY=$(openssl rand -hex 16)
+#   fly deploy
+app = "tender-testnet"
+primary_region = "iad"
+
+[build]
+  dockerfile = "Dockerfile"
+
+[env]
+  TENDER_API_PORT = "8080"
+  TENDER_P2P_PORT = "3030"
+  TENDER_DATA_DIR = "/data"
+  TENDER_CONSENSUS = "pos"
+  TENDER_ENABLE_AUTH = "true"
+  TENDER_STRICT_P2P = "false"
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 1
+  processes = ["app"]
+
+  [[http_service.checks]]
+    interval = "30s"
+    timeout = "5s"
+    grace_period = "20s"
+    method = "GET"
+    path = "/health"
+
+[[vm]]
+  memory = "512mb"
+  cpu_kind = "shared"
+  cpus = 1
+
+[mounts]
+  source = "tender_data"
+  destination = "/data"

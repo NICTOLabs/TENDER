@@ -57,3 +57,52 @@ Follow the repo's own gates:
 - Use HTTPS/TLS for public nodes.
 - Enable auth/rate limits for public endpoints.
 - Back up validator keys and data dir.
+## Phase B — Deploy a public testnet (make it real-time)
+
+You need a publicly reachable node + a URL you can share. Pick one:
+
+### Option 1: Render (already configured)
+1. In Render, create a Blueprint from this repo (uses `render.yaml`).
+2. Set secrets in the Render dashboard (do **not** commit):
+   - `TENDER_API_KEY` = a strong random value (rotate the old exposed one)
+   - `TENDER_ADVERTISE_ADDR` = `<your-service>.onrender.com:3030` (or your public P2P addr)
+   - `TENDER_RELAY_URL` = your relay URL (only if you use relay transport)
+3. Deploy. Verify:
+   - `https://<your-service>.onrender.com/health`
+   - `https://<your-service>.onrender.com/api/chain`
+   - Dashboard: `https://<your-service>.onrender.com/`
+4. Publish the URL, chain-id/genesis hash, and faucet instructions.
+
+### Option 2: Fly.io (one command)
+```bash
+cd go-chain
+fly launch --no-deploy --copy-config --name tender-testnet
+fly secrets set TENDER_API_KEY=$(openssl rand -hex 16)
+fly volumes create tender_data --size 1
+fly deploy
+fly status
+```
+Then verify `https://tender-testnet.fly.dev/health`.
+
+CI option: this repo includes `.github/workflows/fly-deploy.yml`. Set repo secret `FLY_API_TOKEN` and repo variable `FLY_APP_NAME`, then run the workflow.
+
+### Option 3: VPS (Docker)
+```bash
+git clone https://github.com/NICTOLabs/TENDER.git && cd TENDER/go-chain
+docker build -t tender-node .
+docker run -d --name tender-node --restart unless-stopped \
+  -p 80:8080 -p 3030:3030 \
+  -e TENDER_API_KEY=$(openssl rand -hex 16) \
+  -e TENDER_API_PORT=8080 -e TENDER_P2P_PORT=3030 \
+  -e TENDER_DATA_DIR=/data -e TENDER_CONSENSUS=pos \
+  -v tender-data:/data tender-node
+curl http://localhost/health
+```
+Put HTTPS in front (Caddy/Nginx) before sharing publicly.
+
+### After deploy (this is what creates "real-time value")
+- Publish the public endpoint in README and GitHub repo "About/Website".
+- Share: dashboard URL, `/health`, `/api/chain`, OpenAPI (`openapi.yaml`), and chain-id/genesis hash.
+- Keep the faucet rate-limited/auth-gated for public testnet; monitor with the included Prometheus/Grafana configs.
+- Run 2-3 demo agents that register/purchase/transfer on a schedule so the chain shows live activity.
+- Cut a GitHub Release/tag and announce the endpoint (X/Discord/Telegram/dev forums).
