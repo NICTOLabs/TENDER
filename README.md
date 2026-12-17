@@ -236,6 +236,8 @@ client.health().then(console.log);
 > To make this real-time in practice, deploy the node publicly (testnet), publish the endpoint + faucet, and onboard agents that transact on it. See `docs/QUICKSTART.md` and `docs/PUBLISHING.md`.
 
 **Public testnet endpoint (Render):** https://tender-node.onrender.com
+- Status: experimental testnet (value not guaranteed; no mainnet claim)
+- Real-time demo activity: enable the `Demo agent` GitHub Action by setting repo variable `TENDER_BASE_URL=https://tender-node.onrender.com`
 - Health: https://tender-node.onrender.com/health
 - Chain: https://tender-node.onrender.com/api/chain
 - Mempool: https://tender-node.onrender.com/api/mempool
@@ -338,6 +340,8 @@ Steve, adios.
 ## License
 
 See [LICENSE](LICENSE) for details.
+
+
 
 
 

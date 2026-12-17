@@ -1,41 +1,26 @@
-# Security Policy
+﻿# Security Policy
 
-## Overview
+## Supported scope
+TENDER is **experimental/testnet software**. There is no guaranteed mainnet, token value, or production SLA.
 
-TENDER is proprietary software developed by NICTOLabs. All rights, title, and interest in and to the codebase, documentation, designs, and associated intellectual property remain exclusively with NICTOLabs. This project is protected under applicable copyright, trade secret, and intellectual-property laws.
+## Reporting a vulnerability
+Please report security issues privately.
 
-## Unauthorized Use Prohibited
+- Preferred: GitHub private vulnerability reporting (Security tab) for this repository.
+- Fallback: contact the maintainers via the contact channels listed in README.md (Instagram/X) and request a private security contact.
+- Include: affected component, impact, reproduction steps/PoC, and suggested fix.
 
-Strictly prohibited activities include:
+Do **not** open a public issue for unpatched vulnerabilities.
 
-- Copying, reproducing, or duplicating any part of this repository
-- Distributing, sublicensing, or transferring any portion of the codebase
-- Using this software, designs, or documentation for commercial or non-commercial purposes without explicit written permission from NICTOLabs
-- Reverse engineering, decompiling, or attempting to derive source code
-- Creating derivative works based on this project
-- Removing or altering any proprietary notices, labels, or markings
+## Disclosure
+- We aim to acknowledge reports within 7 days.
+- Please allow reasonable time for investigation and remediation before public disclosure.
+- Coordinated disclosure is appreciated.
 
-## Reporting Security Issues
+## Out of scope (for now)
+- Testnet-only denial-of-service against non-production demo nodes
+- Social engineering, phishing, or physical attacks
+- Issues requiring compromised maintainer accounts/devices
 
-If you discover a vulnerability or security concern, report it directly to NICTOLabs:
-
-- Do not open a public issue for security vulnerabilities
-- Email: security@nictolabs.com
-- Include a clear description, reproduction steps, and potential impact
-- Allow adequate time for NICTOLabs to respond before any public disclosure
-
-## Access Control
-
-Access to this repository and its contents is restricted to authorized personnel only. Unauthorized access, modification, or distribution will be pursued to the fullest extent of the law.
-
-## Monitoring
-
-NICTOLabs actively monitors for misuse, unauthorized reproduction, or policy violations. Violators will be subject to legal action.
-
-## Enforcement
-
-NICTOLabs enforces its intellectual-property rights aggressively. Any unauthorized use will result in immediate account termination, legal claims, and pursuit of all available remedies.
-
----
-
-**All Rights Reserved. © NICTOLabs.**
+## Notes
+This policy is for responsible disclosure. It is not a bug bounty or legal authorization to attack third-party infrastructure.
