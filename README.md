@@ -197,6 +197,13 @@ Humans use TENDER to access AI services without subscriptions, middlemen, or dat
 
 ## Try it now (local / testnet node)
 
+### 2-agent demo (built-in)
+Two demo agents use TENDER as currency and communicate over a file message bus (service offer -> request -> result/invoice -> TENDER payment -> confirmation):
+
+```powershell
+powershell -ExecutionPolicy Bypass -File agents/run-demo.ps1
+```
+
 Run the Go node locally with Docker (fastest way to see a live node):
 
 ```bash
@@ -340,6 +347,7 @@ Steve, adios.
 ## License
 
 See [LICENSE](LICENSE) for details.
+
 
 
 
